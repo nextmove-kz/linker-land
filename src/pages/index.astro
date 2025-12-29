@@ -1,7 +1,39 @@
 ---
-import { defaultLocale } from '@/lib/i18n';
+import '../styles/global.css';
+import Providers from '@/components/Providers';
+import ManifestoPlaceholder from '@/components/ManifestoPlaceholder';
+import logo from "@/assets/logo.png?url";
 
-// Redirect to default locale
-return Astro.redirect(`/${defaultLocale}/`, 302);
+const title = "Linker.kz";
+const description = "Мы строим. Скоро.";
+
+// Placeholder - replace with actual Google Docs URL
+const aboutUsUrl = "https://docs.google.com/document/d/YOUR_DOC_ID";
 ---
 
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Linker.kz" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@Linker" />
+  </head>
+
+  <body>
+    <Providers client:load>
+      <ManifestoPlaceholder client:load logoUrl={logo} aboutUsUrl={aboutUsUrl} />
+    </Providers>
+  </body>
+</html>
